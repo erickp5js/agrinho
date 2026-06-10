@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f5f0e8;color:#1a1a18;min-height:100vh}
+:root{
+  --green:#2d6a2d;--green-light:#e8f5e1;--green-mid:#5a9a3a;
+  --amber:#b85c00;--amber-light:#fff3e0;
+  --red:#c0392b;--red-light:#fdecea;
+  --gray:#5a5a52;--gray-light:#f0ede4;
+  --gold:#c89a30;
+  --card-bg:#fffdf7;--border:#d4cdb8;
+  --text:#1a1a18;--text-muted:#6b6558;
+}
+
+/* NAV */
+nav{background:var(--green);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.nav-logo{color:#fff;font-family:'Playfair Display',serif;font-size:22px;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
+.nav-logo span{background:#a8d878;color:#1a3a0a;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:1px;text-transform:uppercase}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{color:rgba(255,255,255,0.75);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;border:none;background:none;transition:all 0.2s}
+.nav-tab.active,.nav-tab:hover{background:rgba(255,255,255,0.15);color:#fff}
+.nav-right{display:flex;align-items:center;gap:12px}
+.btn-assinar{background:#a8d878;color:#1a3a0a;border:none;padding:7px 16px;border-radius:20px;font-weight:600;font-size:13px;cursor:pointer;transition:all 0.2s}
+.btn-assinar:hover{background:#bde98a}
+.avatar-nav{width:34px;height:34px;border-radius:50%;background:#4a8a20;border:2px solid #a8d878;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;cursor:pointer}
+
+/* LAYOUT */
+.main{max-width:1100px;margin:0 auto;padding:20px 16px;display:grid;grid-template-columns:260px 1fr 240px;gap:20px}
+
+/* SIDEBAR ESQUERDA */
+.sidebar-left{display:flex;flex-direction:column;gap:14px}
+.profile-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.profile-cover{height:60px;background:linear-gradient(135deg,#2d6a2d,#5a9a3a)}
+.profile-body{padding:0 16px 16px}
+.avatar-wrap{display:flex;align-items:flex-end;gap:10px;margin-top:-24px;margin-bottom:10px}
+.avatar-big{width:52px;height:52px;border-radius:50%;border:3px solid var(--card-bg);background:#4a8a20;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;position:relative;flex-shrink:0}
+.badge-avaliacao{position:absolute;bottom:-2px;right:-2px;width:18px;height:18px;border-radius:50%;border:2px solid var(--card-bg);display:flex;align-items:center;justify-content:center;font-size:9px}
+.badge-pos{background:#27ae60}
+.badge-mix{background:#f39c12}
+.badge-neg{background:#e74c3c}
+.nivel-badge{background:#fff8e1;border:1px solid var(--gold);color:var(--gold);font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;letter-spacing:0.5px;margin-bottom:6px;display:inline-block}
+.profile-name{font-weight:600;font-size:15px;color:var(--text)}
+.profile-loc{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:3px;margin-top:2px}
+.profile-stats{display:flex;gap:0;border-top:1px solid var(--border);margin-top:12px;padding-top:12px}
+.pstat{flex:1;text-align:center}
+.pstat-num{font-size:16px;font-weight:600;color:var(--green)}
+.pstat-label{font-size:10px;color:var(--text-muted);margin-top:1px}
+.pstat+.pstat{border-left:1px solid var(--border)}
+
+.sidebar-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:14px}
+.sidebar-title{font-weight:600;font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px}
+.filter-chip{display:inline-flex;align-items:center;gap:5px;background:var(--green-light);color:var(--green);border:1px solid #b8d8a0;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;margin:3px}
+.filter-chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* PLANOS */
+.plano-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;cursor:pointer;transition:background 0.15s;margin-bottom:6px}
+.plano-item:hover{background:var(--gray-light)}
+.plano-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.plano-free .plano-icon{background:#e8f5e1;color:#2d6a2d}
+.plano-prata .plano-icon{background:#f0f4f8;color:#5a7fa0}
+.plano-ouro .plano-icon{background:#fff8e1;color:#b8860b}
+.plano-name{font-weight:600;font-size:13px}
+.plano-desc{font-size:11px;color:var(--text-muted)}
+.plano-btn{margin-left:auto;font-size:11px;font-weight:600;padding:3px 10px;border-radius:10px;border:none;cursor:pointer}
+.btn-atual{background:#e8f5e1;color:#2d6a2d}
+.btn-upgrade{background:var(--gold);color:#fff}
+
+/* FEED */
+.feed-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.feed-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--text)}
+.btn-anunciar{background:var(--green);color:#fff;border:none;padding:9px 18px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background 0.2s}
+.btn-anunciar:hover{background:#3d8a3d}
+
+/* POST CARD */
+.post-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;margin-bottom:18px;overflow:hidden;transition:box-shadow 0.2s}
+.post-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.post-header{padding:14px 16px 10px;display:flex;align-items:center;gap:11px}
+.post-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;position:relative;flex-shrink:0}
+.post-avatar .badge-avaliacao{width:16px;height:16px;font-size:8px}
+.post-meta{flex:1}
+.post-seller{font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+.post-seller-nivel{font-size:10px;font-weight:600;padding:1px 7px;border-radius:8px}
+.nivel-free{background:#e8f5e1;color:#2d6a2d}
+.nivel-prata{background:#ecf0f1;color:#5a7fa0}
+.nivel-ouro{background:#fff3cd;color:#b8860b}
+.post-loc-time{font-size:11px;color:var(--text-muted);margin-top:2px;display:flex;align-items:center;gap:4px}
+.avaliacao-inline{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600}
+.av-pos{color:#27ae60}
+.av-mix{color:#f39c12}
+.av-neg{color:#e74c3c}
+
+.post-img{width:100%;height:220px;object-fit:cover;background:#d4cdb8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.post-img-placeholder{width:100%;height:220px;background:linear-gradient(135deg,#c8deb8,#a8c890);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#3d6a20}
+.post-img-placeholder i{font-size:48px;opacity:0.6}
+.post-img-placeholder span{font-size:13px;font-weight:500;opacity:0.8}
+
+.post-body{padding:12px 16px}
+.produto-tag{background:var(--green-light);color:var(--green);font-size:11px;font-weight:600;padding:3px 10px;border-radius:10px;display:inline-block;margin-bottom:8px}
+.post-titulo{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px;line-height:1.35}
+.post-desc{font-size:13px;color:var(--text-muted);line-height:1.5;margin-bottom:10px}
+.post-preco-box{background:var(--green-light);border:1px solid #b8d8a0;border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.preco-info{display:flex;flex-direction:column;gap:2px}
+.preco-label{font-size:10px;color:var(--green);font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.preco-valor{font-size:20px;font-weight:700;color:var(--green)}
+.preco-unit{font-size:11px;color:var(--text-muted)}
+.preco-mercado{font-size:11px;color:var(--text-muted);text-align:right}
+.preco-mercado strong{color:var(--amber);font-weight:600}
+
+.post-footer{padding:10px 16px 12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.btn-comprar{flex:1;background:var(--green);color:#fff;border:none;padding:9px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-comprar:hover{background:#3d8a3d}
+.btn-icon{width:36px;height:36px;border:1px solid var(--border);border-radius:10px;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:all 0.2s}
+.btn-icon:hover{background:var(--gray-light);color:var(--text)}
+.btn-denuncia{width:36px;height:36px;border:1px solid #fca5a5;border-radius:10px;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#dc2626;transition:all 0.2s}
+.btn-denuncia:hover{background:#fee2e2}
+
+/* SIDEBAR DIREITA */
+.sidebar-right{display:flex;flex-direction:column;gap:14px}
+.precos-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.precos-row:last-child{border-bottom:none}
+.preco-produto{color:var(--text);font-weight:500}
+.preco-valor-small{color:var(--green);font-weight:600}
+.preco-variacao{font-size:11px}
+.var-up{color:#27ae60}
+.var-down{color:#e74c3c}
+
+.vendedor-item{display:flex;align-items:center;gap:9px;padding:6px 0}
+.vendedor-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;position:relative;flex-shrink:0}
+
+/* MODAL ANUNCIAR */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fffdf7;border-radius:20px;width:540px;max-height:90vh;overflow-y:auto;padding:0}
+.modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Playfair Display',serif;font-size:20px}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:20px;padding:4px}
+.modal-body{padding:20px 24px}
+.form-group{margin-bottom:16px}
+.form-label{font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:0.5px}
+.form-input,.form-select,.form-textarea{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;background:#fff;color:var(--text);outline:none;transition:border 0.2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--green)}
+.form-textarea{height:80px;resize:none}
+.preco-auto-box{background:var(--green-light);border:1px solid #b8d8a0;border-radius:12px;padding:12px 16px;margin-top:8px}
+.preco-auto-label{font-size:11px;color:var(--green);font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.preco-auto-valor{font-size:24px;font-weight:700;color:var(--green);margin:2px 0}
+.preco-auto-desc{font-size:11px;color:var(--text-muted)}
+.unidade-toggle{display:flex;gap:8px;margin-top:8px}
+.unit-btn{flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;text-align:center}
+.unit-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px}
+.btn-cancelar{flex:1;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fff;font-weight:600;cursor:pointer;font-size:14px}
+.btn-publicar{flex:2;padding:10px;border:none;border-radius:10px;background:var(--green);color:#fff;font-weight:700;cursor:pointer;font-size:14px;transition:background 0.2s}
+.btn-publicar:hover{background:#3d8a3d}
+
+/* MODAL COMPRA */
+.taxa-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid var(--border)}
+.taxa-row:last-child{border-bottom:none;font-weight:600;font-size:15px;color:var(--green)}
+.taxa-label{color:var(--text-muted)}
+
+/* MODAL DENUNCIA */
+.denuncia-opt{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:10px;cursor:pointer;margin-bottom:8px;transition:all 0.2s}
+.denuncia-opt:hover{border-color:#dc2626;background:#fee2e2}
+.denuncia-opt input{accent-color:#dc2626}
+
+/* NOTIFICAÇÃO */
+.toast{position:fixed;bottom:24px;right:24px;background:#1a1a18;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:500;z-index:999;transform:translateY(80px);opacity:0;transition:all 0.3s;display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-success{border-left:4px solid #27ae60}
+.toast-danger{border-left:4px solid #e74c3c}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><i class="ti ti-plant"></i> AgroFeira <span>Beta</span> - <span> Criado por Erick Duarte - 2° Ano B - Colégio Estadual Professor Paulo Freire</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="setTab(this,'feed')">Feed</button>
+    <button class="nav-tab" onclick="setTab(this,'meus')">Meus Lotes</button>
+    <button class="nav-tab" onclick="setTab(this,'compras')">Compras</button>
+    <button class="nav-tab" onclick="setTab(this,'mapa')">Mapa</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn-assinar" onclick="openModal('modalPlanos')"><i class="ti ti-crown" style="font-size:14px"></i> Assinar</button>
+    <div class="avatar-nav">JS</div>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- SIDEBAR ESQUERDA -->
+  <div class="sidebar-left">
+    <div class="profile-card">
+      <div class="profile-cover"></div>
+      <div class="profile-body">
+        <div class="avatar-wrap">
+          <div class="avatar-big" style="background:#4a8a20">
+            JS
+            <div class="badge-avaliacao badge-pos" title="Avaliação Positiva">✓</div>
+          </div>
+          <div>
+            <div class="nivel-badge">⭐ Gratuito</div>
+          </div>
+        </div>
+        <div class="profile-name">João Silva</div>
+        <div class="profile-loc"><i class="ti ti-map-pin" style="font-size:12px"></i> Cascavel, PR</div>
+        <div class="profile-stats">
+          <div class="pstat"><div class="pstat-num">12</div><div class="pstat-label">Lotes</div></div>
+          <div class="pstat"><div class="pstat-num">47</div><div class="pstat-label">Vendas</div></div>
+          <div class="pstat"><div class="pstat-num">4.8</div><div class="pstat-label">Nota</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">Filtrar Produtos</div>
+      <div>
+        <span class="filter-chip active" onclick="toggleChip(this)"><i class="ti ti-wheat" style="font-size:12px"></i> Grãos</span>
+        <span class="filter-chip" onclick="toggleChip(this)"><i class="ti ti-apple" style="font-size:12px"></i> Frutas</span>
+        <span class="filter-chip" onclick="toggleChip(this)">🥦 Verduras</span>
+        <span class="filter-chip" onclick="toggleChip(this)">🥩 Carnes</span>
+        <span class="filter-chip" onclick="toggleChip(this)">🍯 Mel/Laticínios</span>
+        <span class="filter-chip" onclick="toggleChip(this)">🌽 Milho</span>
+        <span class="filter-chip" onclick="toggleChip(this)">☕ Café</span>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">Planos de Assinatura</div>
+      <div class="plano-item plano-free">
+        <div class="plano-icon"><i class="ti ti-leaf"></i></div>
+        <div><div class="plano-name">Gratuito</div><div class="plano-desc">Anúncios básicos</div></div>
+        <button class="plano-btn btn-atual">Atual</button>
+      </div>
+      <div class="plano-item plano-prata" onclick="openModal('modalPlanos')">
+        <div class="plano-icon"><i class="ti ti-shield-check"></i></div>
+        <div><div class="plano-name">Prata</div><div class="plano-desc">R$29/mês · Verificado</div></div>
+        <button class="plano-btn btn-upgrade">Assinar</button>
+      </div>
+      <div class="plano-item plano-ouro" onclick="openModal('modalPlanos')">
+        <div class="plano-icon"><i class="ti ti-crown"></i></div>
+        <div><div class="plano-name">Ouro</div><div class="plano-desc">R$79/mês · Premium</div></div>
+        <button class="plano-btn btn-upgrade">Assinar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEED CENTRAL -->
+  <div>
+    <div class="feed-header">
+      <div class="feed-title">Feed de Lotes</div>
+      <button class="btn-anunciar" onclick="openModal('modalAnunciar')">
+        <i class="ti ti-plus"></i> Anunciar Lote
+      </button>
+    </div>
+
+    <!-- POST 1 -->
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar" style="background:#4a8a20">
+          MF
+          <div class="badge-avaliacao badge-pos" title="Positiva">✓</div>
+        </div>
+        <div class="post-meta">
+          <div class="post-seller">
+            Maria Ferreira
+            <span class="post-seller-nivel nivel-ouro"><i class="ti ti-crown" style="font-size:9px"></i> Ouro</span>
+            <span class="avaliacao-inline av-pos"><i class="ti ti-thumb-up" style="font-size:12px"></i> 98% positiva</span>
+          </div>
+          <div class="post-loc-time"><i class="ti ti-map-pin" style="font-size:11px"></i> Londrina, PR · 2h atrás</div>
+        </div>
+      </div>
+      <div class="post-img-placeholder">
+        <i class="ti ti-wheat"></i>
+        <span>Soja Safra 2025 – Foto do Lote</span>
+      </div>
+      <div class="post-body">
+        <span class="produto-tag">🌱 Soja</span>
+        <div class="post-titulo">Lote de Soja Tipo 1 – 50 toneladas disponíveis</div>
+        <div class="post-desc">Soja colhida em março/2025, armazenada em silo próprio. Umidade 12%, impureza abaixo de 1%. Disponível para retirada ou entrega negociada.</div>
+        <div class="post-preco-box">
+          <div class="preco-info">
+            <div class="preco-label">Preço por tonelada</div>
+            <div class="preco-valor">R$ 142,50</div>
+            <div class="preco-unit">50 toneladas disponíveis · R$ 7.125,00 total</div>
+          </div>
+          <div class="preco-mercado">
+            Mercado hoje<br>
+            <strong>R$ 138–145/t</strong><br>
+            <span style="font-size:10px;color:#27ae60">↑ Dentro do range</span>
+          </div>
+        </div>
+      </div>
+      <div class="post-footer">
+        <button class="btn-comprar" onclick="openCompra('Soja Tipo 1','142.50','tonelada')"><i class="ti ti-shopping-cart"></i> Comprar Lote</button>
+        <button class="btn-icon" title="Salvar"><i class="ti ti-bookmark"></i></button>
+        <button class="btn-icon" title="Compartilhar"><i class="ti ti-share"></i></button>
+        <button class="btn-denuncia" title="Denunciar anúncio falso" onclick="openModal('modalDenuncia')"><i class="ti ti-flag"></i></button>
+      </div>
+    </div>
+
+    <!-- POST 2 -->
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar" style="background:#8a5a20">
+          CR
+          <div class="badge-avaliacao badge-mix" title="Mista">~</div>
+        </div>
+        <div class="post-meta">
+          <div class="post-seller">
+            Carlos Ramos
+            <span class="post-seller-nivel nivel-prata"><i class="ti ti-shield-check" style="font-size:9px"></i> Prata</span>
+            <span class="avaliacao-inline av-mix"><i class="ti ti-minus" style="font-size:12px"></i> 72% mista</span>
+          </div>
+          <div class="post-loc-time"><i class="ti ti-map-pin" style="font-size:11px"></i> Maringá, PR · 5h atrás</div>
+        </div>
+      </div>
+      <div class="post-img-placeholder" style="background:linear-gradient(135deg,#f5deb3,#deb887)">
+        <i class="ti ti-plant-2" style="color:#8a5a20;font-size:48px;opacity:0.6"></i>
+        <span style="color:#5a3a10">Milho Grão – Foto do Lote</span>
+      </div>
+      <div class="post-body">
+        <span class="produto-tag">🌽 Milho</span>
+        <div class="post-titulo">Milho Grão Seco – 120 toneladas – Pronto para entrega</div>
+        <div class="post-desc">Milho grão safra verão, seco em secador próprio, PH 74kg. Certificado de qualidade incluso.</div>
+        <div class="post-preco-box">
+          <div class="preco-info">
+            <div class="preco-label">Preço por tonelada</div>
+            <div class="preco-valor">R$ 68,00</div>
+            <div class="preco-unit">120 toneladas disponíveis · R$ 8.160,00 total</div>
+          </div>
+          <div class="preco-mercado">
+            Mercado hoje<br>
+            <strong>R$ 65–72/t</strong><br>
+            <span style="font-size:10px;color:#27ae60">↑ Dentro do range</span>
+          </div>
+        </div>
+      </div>
+      <div class="post-footer">
+        <button class="btn-comprar" onclick="openCompra('Milho Grão','68.00','tonelada')"><i class="ti ti-shopping-cart"></i> Comprar Lote</button>
+        <button class="btn-icon" title="Salvar"><i class="ti ti-bookmark"></i></button>
+        <button class="btn-icon" title="Compartilhar"><i class="ti ti-share"></i></button>
+        <button class="btn-denuncia" title="Denunciar" onclick="openModal('modalDenuncia')"><i class="ti ti-flag"></i></button>
+      </div>
+    </div>
+
+    <!-- POST 3 -->
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-avatar" style="background:#a02020">
+          RL
+          <div class="badge-avaliacao badge-neg" title="Negativa">✕</div>
+        </div>
+        <div class="post-meta">
+          <div class="post-seller">
+            Roberto Lima
+            <span class="post-seller-nivel nivel-free">Gratuito</span>
+            <span class="avaliacao-inline av-neg"><i class="ti ti-thumb-down" style="font-size:12px"></i> 38% negativa</span>
+          </div>
+          <div class="post-loc-time"><i class="ti ti-map-pin" style="font-size:11px"></i> Ponta Grossa, PR · 1d atrás</div>
+        </div>
+      </div>
+      <div class="post-img-placeholder" style="background:linear-gradient(135deg,#d4e8d4,#a8c8a8)">
+        <i class="ti ti-coffee" style="color:#4a6a3a;font-size:48px;opacity:0.6"></i>
+        <span style="color:#2a4a1a">Café Conilon – Foto do Lote</span>
+      </div>
+      <div class="post-body">
+        <span class="produto-tag">☕ Café</span>
+        <div class="post-titulo">Café Conilon Natural – 8 toneladas – Bebida Mole</div>
+        <div class="post-desc">Café colhido em julho, processado via natural, bebida mole, peneira 15+. Sacas de 60kg.</div>
+        <div class="post-preco-box">
+          <div class="preco-info">
+            <div class="preco-label">Preço por saca (60kg)</div>
+            <div class="preco-valor">R$ 1.280,00</div>
+            <div class="preco-unit">~133 sacas disponíveis · Ou R$/tonelada: 21.333</div>
+          </div>
+          <div class="preco-mercado">
+            Mercado hoje<br>
+            <strong>R$ 1.150–1.350/sc</strong><br>
+            <span style="font-size:10px;color:#f39c12">~ Verifique antes</span>
+          </div>
+        </div>
+        <div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;padding:8px 12px;font-size:12px;color:#991b1b;display:flex;align-items:center;gap:6px;margin-top:4px">
+          <i class="ti ti-alert-triangle" style="font-size:14px"></i>
+          <strong>Atenção:</strong> Vendedor com avaliação negativa alta. Verifique com cuidado.
+        </div>
+      </div>
+      <div class="post-footer">
+        <button class="btn-comprar" onclick="openCompra('Café Conilon','1280.00','saca')"><i class="ti ti-shopping-cart"></i> Comprar Lote</button>
+        <button class="btn-icon"><i class="ti ti-bookmark"></i></button>
+        <button class="btn-icon"><i class="ti ti-share"></i></button>
+        <button class="btn-denuncia" onclick="openModal('modalDenuncia')"><i class="ti ti-flag"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR DIREITA -->
+  <div class="sidebar-right">
+    <div class="sidebar-card">
+      <div class="sidebar-title"><i class="ti ti-trending-up" style="font-size:13px"></i> Preços de Mercado</div>
+      <div class="precos-row"><span class="preco-produto">Soja /t</span><span><span class="preco-valor-small">R$ 142</span> <span class="preco-variacao var-up">↑1,2%</span></span></div>
+      <div class="precos-row"><span class="preco-produto">Milho /t</span><span><span class="preco-valor-small">R$ 68</span> <span class="preco-variacao var-down">↓0,5%</span></span></div>
+      <div class="precos-row"><span class="preco-produto">Café /sc</span><span><span class="preco-valor-small">R$ 1.260</span> <span class="preco-variacao var-up">↑2,8%</span></span></div>
+      <div class="precos-row"><span class="preco-produto">Trigo /t</span><span><span class="preco-valor-small">R$ 98</span> <span class="preco-variacao var-down">↓0,3%</span></span></div>
+      <div class="precos-row"><span class="preco-produto">Arroz /sc</span><span><span class="preco-valor-small">R$ 87</span> <span class="preco-variacao var-up">↑0,9%</span></span></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:8px;text-align:right">CEPEA · Atualizado hoje</div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title"><i class="ti ti-star" style="font-size:13px"></i> Top Vendedores</div>
+      <div class="vendedor-item">
+        <div class="vendedor-av" style="background:#4a8a20">MF<div class="badge-avaliacao badge-pos" style="width:14px;height:14px;font-size:8px;position:absolute;bottom:-1px;right:-1px">✓</div></div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600">Maria Ferreira</div>
+          <div style="font-size:11px;color:var(--text-muted)"><span class="nivel-badge" style="font-size:9px;padding:1px 6px">⭐ Ouro</span></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:#27ae60">98%</div>
+      </div>
+      <div class="vendedor-item">
+        <div class="vendedor-av" style="background:#3a6aaa">AL<div class="badge-avaliacao badge-pos" style="width:14px;height:14px;font-size:8px;position:absolute;bottom:-1px;right:-1px">✓</div></div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600">Ana Lima</div>
+          <div style="font-size:11px;color:var(--text-muted)"><span class="nivel-badge" style="font-size:9px;padding:1px 6px;background:#ecf0f1;border-color:#b0bec5;color:#5a7fa0">◈ Prata</span></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:#27ae60">95%</div>
+      </div>
+      <div class="vendedor-item">
+        <div class="vendedor-av" style="background:#6a4a8a">PC<div class="badge-avaliacao badge-pos" style="width:14px;height:14px;font-size:8px;position:absolute;bottom:-1px;right:-1px">✓</div></div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600">Pedro Costa</div>
+          <div style="font-size:11px;color:var(--text-muted)"><span class="nivel-badge" style="font-size:9px;padding:1px 6px">⭐ Ouro</span></div>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:#27ae60">91%</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card" style="background:#fff8e1;border-color:#f5d060">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <i class="ti ti-shield-check" style="color:#b8860b;font-size:18px"></i>
+        <div style="font-weight:600;font-size:13px;color:#7a5a00">Sistema de Proteção</div>
+      </div>
+      <div style="font-size:12px;color:#8a6a10;line-height:1.6">
+        Quanto maior o nível de assinatura, mais o sistema filtra anúncios duvidosos e protege suas compras. Assinantes Ouro têm acesso a lotes verificados com <strong>selo de garantia</strong>.
+      </div>
+      <button class="btn-assinar" style="width:100%;margin-top:10px;padding:8px" onclick="openModal('modalPlanos')">Ver Planos</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ANUNCIAR LOTE -->
+<div class="modal-overlay" id="modalAnunciar" onclick="closeOnOverlay(event,'modalAnunciar')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Anunciar Novo Lote</div>
+      <button class="modal-close" onclick="closeModal('modalAnunciar')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Tipo de Produto</label>
+        <select class="form-select" id="tipoProduto" onchange="atualizarPreco()">
+          <option value="">Selecionar produto...</option>
+          <option value="soja">Soja</option>
+          <option value="milho">Milho</option>
+          <option value="cafe">Café</option>
+          <option value="trigo">Trigo</option>
+          <option value="arroz">Arroz</option>
+          <option value="feijao">Feijão</option>
+          <option value="mandioca">Mandioca</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Unidade de Venda</label>
+        <div class="unidade-toggle">
+          <button class="unit-btn active" id="btnTon" onclick="setUnidade('tonelada')">Por Tonelada</button>
+          <button class="unit-btn" id="btnUnd" onclick="setUnidade('unidade')">Por Unidade/Saca</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Quantidade</label>
+        <input class="form-input" type="number" id="quantidade" placeholder="Ex: 50" oninput="atualizarPreco()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Preço Sugerido pelo Mercado</label>
+        <div class="preco-auto-box" id="precoAutoBox">
+          <div class="preco-auto-label">Cotação automática (CEPEA)</div>
+          <div class="preco-auto-valor" id="precoAutoValor">— Selecione o produto</div>
+          <div class="preco-auto-desc" id="precoAutoDesc">O preço é preenchido automaticamente com base na cotação atual do mercado</div>
+        </div>
+        <input class="form-input" type="number" id="precoManual" placeholder="Ou insira seu preço manualmente" style="margin-top:8px" oninput="recalcularTotal()">
+      </div>
+
+      <div class="form-group" id="totalBox" style="display:none">
+        <label class="form-label">Valor Total do Lote</label>
+        <div style="font-size:22px;font-weight:700;color:var(--green)" id="totalValor">R$ 0,00</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Localização do Lote</label>
+        <input class="form-input" type="text" placeholder="Cidade, Estado · Ex: Cascavel, PR">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Descrição</label>
+        <textarea class="form-textarea" placeholder="Qualidade, armazenamento, condições..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Foto do Lote</label>
+        <div style="border:2px dashed var(--border);border-radius:10px;padding:24px;text-align:center;cursor:pointer;color:var(--text-muted);font-size:13px">
+          <i class="ti ti-photo-plus" style="font-size:28px;display:block;margin-bottom:6px;opacity:0.5"></i>
+          Clique para adicionar fotos do lote
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancelar" onclick="closeModal('modalAnunciar')">Cancelar</button>
+      <button class="btn-publicar" onclick="publicarAnuncio()"><i class="ti ti-check"></i> Publicar Anúncio</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: COMPRAR LOTE -->
+<div class="modal-overlay" id="modalCompra" onclick="closeOnOverlay(event,'modalCompra')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Confirmar Compra</div>
+      <button class="modal-close" onclick="closeModal('modalCompra')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--green-light);border-radius:10px;padding:12px 16px;margin-bottom:16px">
+        <div style="font-size:12px;color:var(--green);font-weight:600;text-transform:uppercase">Lote selecionado</div>
+        <div style="font-size:16px;font-weight:600;margin-top:4px" id="compraProdutoNome">—</div>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <label class="form-label">Quantidade que deseja comprar</label>
+        <input class="form-input" type="number" id="compraQtd" placeholder="Ex: 10 toneladas" oninput="calcularTaxas()">
+      </div>
+
+      <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:14px">
+        <div class="taxa-row"><span class="taxa-label">Subtotal do lote</span><span id="taxaSubtotal">R$ 0,00</span></div>
+        <div class="taxa-row"><span class="taxa-label"><i class="ti ti-truck" style="font-size:13px"></i> Taxa de transporte (~5%)</span><span id="taxaTransporte">R$ 0,00</span></div>
+        <div class="taxa-row"><span class="taxa-label"><i class="ti ti-building-store" style="font-size:13px"></i> Taxa da plataforma (2,5%)</span><span id="taxaPlataforma">R$ 0,00</span></div>
+        <div class="taxa-row"><span class="taxa-label">Total final</span><span id="taxaTotal">R$ 0,00</span></div>
+      </div>
+
+      <div style="margin-top:12px;font-size:12px;color:var(--text-muted);background:#f9f9f5;padding:10px;border-radius:8px">
+        <i class="ti ti-info-circle" style="font-size:13px"></i>
+        A taxa de transporte pode variar conforme a distância. A taxa da plataforma garante segurança e mediação na transação.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancelar" onclick="closeModal('modalCompra')">Cancelar</button>
+      <button class="btn-publicar" onclick="confirmarCompra()"><i class="ti ti-lock"></i> Confirmar Pagamento</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: DENÚNCIA -->
+<div class="modal-overlay" id="modalDenuncia" onclick="closeOnOverlay(event,'modalDenuncia')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" style="color:#dc2626"><i class="ti ti-flag" style="font-size:18px"></i> Denunciar Anúncio</div>
+      <button class="modal-close" onclick="closeModal('modalDenuncia')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">Selecione o motivo da denúncia. Nossa equipe irá analisar em até 24h.</p>
+      <label class="denuncia-opt"><input type="radio" name="motivo"> <div><strong>Anúncio falso</strong><br><span style="font-size:12px;color:var(--text-muted)">Produto não existe ou informações inventadas</span></div></label>
+      <label class="denuncia-opt"><input type="radio" name="motivo"> <div><strong>Preço enganoso</strong><br><span style="font-size:12px;color:var(--text-muted)">Preço muito abaixo do mercado para atrair compradores</span></div></label>
+      <label class="denuncia-opt"><input type="radio" name="motivo"> <div><strong>Vendedor suspeito de golpe</strong><br><span style="font-size:12px;color:var(--text-muted)">Comportamento suspeito ou pedido de pagamento externo</span></div></label>
+      <label class="denuncia-opt"><input type="radio" name="motivo"> <div><strong>Conteúdo inapropriado</strong><br><span style="font-size:12px;color:var(--text-muted)">Foto ou texto inadequado</span></div></label>
+      <div class="form-group" style="margin-top:12px">
+        <label class="form-label">Detalhes adicionais (opcional)</label>
+        <textarea class="form-textarea" placeholder="Descreva o que aconteceu..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancelar" onclick="closeModal('modalDenuncia')">Cancelar</button>
+      <button class="btn-publicar" style="background:#dc2626" onclick="enviarDenuncia()"><i class="ti ti-send"></i> Enviar Denúncia</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PLANOS -->
+<div class="modal-overlay" id="modalPlanos" onclick="closeOnOverlay(event,'modalPlanos')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Planos de Assinatura</div>
+      <button class="modal-close" onclick="closeModal('modalPlanos')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Quanto maior o nível, mais o sistema filtra golpes e prioriza seus anúncios no feed.</p>
+
+      <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-size:16px;font-weight:600">🌿 Gratuito</div>
+          <div style="font-size:18px;font-weight:700;color:var(--green)">R$ 0</div>
+        </div>
+        <ul style="font-size:13px;color:var(--text-muted);list-style:none;line-height:2">
+          <li>✓ Anunciar até 3 lotes/mês</li>
+          <li>✓ Avaliação básica visível</li>
+          <li>✗ Sem filtro anti-golpe</li>
+          <li>✗ Sem verificação de identidade</li>
+        </ul>
+      </div>
+
+      <div style="border:2px solid #b0bec5;border-radius:12px;padding:14px;margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-size:16px;font-weight:600">◈ Prata</div>
+          <div style="font-size:18px;font-weight:700;color:#5a7fa0">R$ 29/mês</div>
+        </div>
+        <ul style="font-size:13px;color:var(--text-muted);list-style:none;line-height:2">
+          <li>✓ Anunciar até 15 lotes/mês</li>
+          <li>✓ Verificação de CPF/CNPJ</li>
+          <li>✓ Filtro intermediário anti-golpe</li>
+          <li>✓ Destaque no feed para compradores Prata+</li>
+        </ul>
+        <button class="btn-publicar" style="width:100%;margin-top:8px" onclick="assinarPlano('Prata')">Assinar Prata</button>
+      </div>
+
+      <div style="border:2px solid var(--gold);border-radius:12px;padding:14px;background:#fffdf2">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-size:16px;font-weight:600">👑 Ouro</div>
+          <div style="font-size:18px;font-weight:700;color:var(--gold)">R$ 79/mês</div>
+        </div>
+        <ul style="font-size:13px;color:var(--text-muted);list-style:none;line-height:2">
+          <li>✓ Lotes ilimitados</li>
+          <li>✓ Verificação completa + Selo de Garantia</li>
+          <li>✓ Filtro máximo anti-golpe</li>
+          <li>✓ Topo do feed para todos os compradores</li>
+          <li>✓ Suporte prioritário 24h</li>
+          <li>✓ Mediação de conflitos garantida</li>
+        </ul>
+        <button class="btn-publicar" style="width:100%;margin-top:8px;background:var(--gold)" onclick="assinarPlano('Ouro')">Assinar Ouro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const precosMercado = {
+  soja:{ton:142.50,und:8.55,label:'R$/tonelada',undLabel:'R$/saca 60kg'},
+  milho:{ton:68.00,und:4.08,label:'R$/tonelada',undLabel:'R$/saca 60kg'},
+  cafe:{ton:21333,und:1280,label:'R$/tonelada',undLabel:'R$/saca 60kg'},
+  trigo:{ton:98.00,und:5.88,label:'R$/tonelada',undLabel:'R$/saca 60kg'},
+  arroz:{ton:1450,und:87,label:'R$/tonelada',undLabel:'R$/saca 50kg'},
+  feijao:{ton:5800,und:348,label:'R$/tonelada',undLabel:'R$/saca 60kg'},
+  mandioca:{ton:380,und:0,label:'R$/tonelada',undLabel:'—'},
+};
+
+let unidadeAtual = 'tonelada';
+let compraPrecoPorUnidade = 0;
+let compraUnidade = 'tonelada';
+
+function setUnidade(u){
+  unidadeAtual = u;
+  document.getElementById('btnTon').classList.toggle('active', u==='tonelada');
+  document.getElementById('btnUnd').classList.toggle('active', u==='unidade');
+  atualizarPreco();
+}
+
+function atualizarPreco(){
+  const prod = document.getElementById('tipoProduto').value;
+  const qtd = parseFloat(document.getElementById('quantidade').value)||0;
+  const box = document.getElementById('precoAutoBox');
+  const valEl = document.getElementById('precoAutoValor');
+  const descEl = document.getElementById('precoAutoDesc');
+  const totalBox = document.getElementById('totalBox');
+  const totalEl = document.getElementById('totalValor');
+
+  if(!prod||!precosMercado[prod]){
+    valEl.textContent = '— Selecione o produto';
+    descEl.textContent = 'O preço é preenchido automaticamente com base na cotação atual';
+    return;
+  }
+  const p = precosMercado[prod];
+  const preco = unidadeAtual==='tonelada' ? p.ton : p.und;
+  const label = unidadeAtual==='tonelada' ? p.label : p.undLabel;
+  valEl.textContent = 'R$ '+preco.toLocaleString('pt-BR',{minimumFractionDigits:2});
+  descEl.textContent = label+' · Cotação CEPEA de hoje';
+  document.getElementById('precoManual').value = preco;
+  recalcularTotal();
+}
+
+function recalcularTotal(){
+  const qtd = parseFloat(document.getElementById('quantidade').value)||0;
+  const preco = parseFloat(document.getElementById('precoManual').value)||0;
+  const totalBox = document.getElementById('totalBox');
+  const totalEl = document.getElementById('totalValor');
+  if(qtd>0&&preco>0){
+    totalBox.style.display='block';
+    totalEl.textContent = 'R$ '+(qtd*preco).toLocaleString('pt-BR',{minimumFractionDigits:2});
+  } else {
+    totalBox.style.display='none';
+  }
+}
+
+function openCompra(nome, preco, unidade){
+  compraPrecoPorUnidade = parseFloat(preco);
+  compraUnidade = unidade;
+  document.getElementById('compraProdutoNome').textContent = nome;
+  document.getElementById('compraQtd').value = '';
+  document.getElementById('taxaSubtotal').textContent='R$ 0,00';
+  document.getElementById('taxaTransporte').textContent='R$ 0,00';
+  document.getElementById('taxaPlataforma').textContent='R$ 0,00';
+  document.getElementById('taxaTotal').textContent='R$ 0,00';
+  openModal('modalCompra');
+}
+
+function calcularTaxas(){
+  const qtd = parseFloat(document.getElementById('compraQtd').value)||0;
+  const sub = qtd * compraPrecoPorUnidade;
+  const transp = sub * 0.05;
+  const plat = sub * 0.025;
+  const total = sub + transp + plat;
+  const fmt = v => 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2});
+  document.getElementById('taxaSubtotal').textContent = fmt(sub);
+  document.getElementById('taxaTransporte').textContent = fmt(transp);
+  document.getElementById('taxaPlataforma').textContent = fmt(plat);
+  document.getElementById('taxaTotal').textContent = fmt(total);
+}
+
+function publicarAnuncio(){
+  closeModal('modalAnunciar');
+  showToast('✓ Lote publicado com sucesso no feed!','success');
+}
+
+function confirmarCompra(){
+  closeModal('modalCompra');
+  showToast('✓ Compra confirmada! Você receberá instruções por e-mail.','success');
+}
+
+function enviarDenuncia(){
+  closeModal('modalDenuncia');
+  showToast('Denúncia enviada. Nossa equipe analisará em até 24h.','danger');
+}
+
+function assinarPlano(plano){
+  closeModal('modalPlanos');
+  showToast('Redirecionando para pagamento do plano '+plano+'...','success');
+}
+
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function closeOnOverlay(e,id){if(e.target===document.getElementById(id))closeModal(id);}
+
+function showToast(msg, type){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast toast-'+type+' show';
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+function toggleChip(el){el.classList.toggle('active')}
+function setTab(el,tab){document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+</script>
+</body>
+</html>
